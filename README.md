@@ -41,7 +41,7 @@ Any wireless mouse or headset connected directly to Windows via Bluetooth withou
 
 ## 🚀 Installation & Usage
 1. Go to the **[Releases](../../releases)** section on the right and download **`BatteryWidget.exe`**.
-2. Double-click the file to launch it *(on first launch, Windows SmartScreen may show a warning — click "More info → Run anyway")*.
+2. Double-click the file to launch it .
 3. Left-click and drag the widget to place it anywhere on your screen (e.g., right above the system clock).
 4. **Right-click** the widget to open the context menu:
    * **Refresh** — Force an immediate battery check

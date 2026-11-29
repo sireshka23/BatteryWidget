@@ -52,8 +52,8 @@ def save_h_cache(pct):
 def get_bt_devices():
     m_pct, h_pct, k_pct = None, None, None
     try:
-        ps = "Get-PnpDevice | Where-Object {$_.InstanceId -like 'BTHENUM*' -and $_.Status -eq 'OK'} | ForEach-Object { $p = Get-PnpDeviceProperty -InstanceId $_.InstanceId -KeyName '{104EA319-6EE2-4701-BD47-8DDBF425BBE5} 2' -ErrorAction SilentlyContinue; if ($p -and $p.Data -ne $null) { Write-Output ($_.FriendlyName + '|' + $p.Data) } }"
-        out = subprocess.check_output(("powershell", "-NoProfile", "-Command", ps), creationflags=0x08000000, timeout=4).decode("utf-8", errors="ignore")
+        ps = "Get-PnpDevice -Class Bluetooth | Where-Object { $_.Status -eq 'OK'} | ForEach-Object { $p = Get-PnpDeviceProperty -InstanceId $_.InstanceId -KeyName '{104EA319-6EE2-4701-BD47-8DDBF425BBE5} 2' -ErrorAction SilentlyContinue; if ($p -and $p.Data -ne $null) { Write-Output ($_.FriendlyName + '|' + $p.Data) } }"
+        out = subprocess.check_output(("powershell", "-NoProfile", "-Command", ps), creationflags=0x08000000, timeout=8).decode("utf-8", errors="ignore")
         for line in out.splitlines():
             if "|" not in line:
                 continue
@@ -415,3 +415,4 @@ class UniversalApp:
 app = UniversalApp()
 app.setup()
 app.root.mainloop()
+
